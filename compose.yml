@@ -2,8 +2,10 @@ services:
   fossflow:
     image: stnsmith/fossflow:latest
     pull_policy: always
+    env_file:
+      - .env
     ports:
-      - 80:80
+      - 127.0.0.1:3001:80
     environment:
       - NODE_ENV=production
       - ENABLE_SERVER_STORAGE=${ENABLE_SERVER_STORAGE:-true}
